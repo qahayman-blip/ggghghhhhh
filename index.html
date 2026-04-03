@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>تمر · حلقة تمر · أسئلة أدبية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tahoma', 'Open Sans', sans-serif;
+        }
+
+        body {
+            background: #0a1a2f;  /* كحلي غامق */
+            color: #eef2ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .app-wrapper {
+            max-width: 750px;
+            width: 100%;
+            background: #0c2442;
+            border-radius: 40px 40px 28px 28px;
+            box-shadow: 0 25px 45px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 160, 70, 0.3);
+            overflow: hidden;
+            backdrop-filter: blur(1px);
+            border: 1px solid #2f6396;
+        }
+
+        /* الهيدر بخلفية كحلية و ايقونات ملونة (أحمر - أصفر - برتقالي - أرجواني) */
+        .header {
+            background: linear-gradient(145deg, #0b2b4f 0%, #1e4a76 45%, #2a6b96 100%);
+            padding: 18px 16px;
+            text-align: center;
+            border-bottom: 3px solid #ffae42;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+        }
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 0px;
+            color: #fff5e0;
+            text-shadow: 0 2px 5px #02233b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .header h1 i {
+            font-size: 1.9rem;
+        }
+        /* ايقونات ملونة مختلفة */
+        .header h1 i:first-child { color: #ff4d4d; }  /* أحمر */
+        .header h1 i:nth-child(2) { color: #f3b33d; } /* برتقالي ذهبي */
+        .header h1 i:nth-child(3) { color: #bf5eff; } /* أرجواني */
+        .header h1 i:last-child { color: #f9e45b; }   /* أصفر */
+        .header p {
+            color: #cae3ff;
+            font-size: 0.9rem;
+            border-top: 1px dashed #ffae6e;
+            padding-top: 8px;
+            margin-top: 8px;
+        }
+
+        /* شريط الإعدادات - نفس التصميم المطلوب */
+        .settings-bar {
+            background: #10345c;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px 5px;
+            padding: 14px 10px;
+            border-bottom: 2px solid #f3a13d;
+            box-shadow: inset 0 -1px 0 #2b6290;
+        }
+        .settings-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 70px;
+            color: #ffddb0;
+            font-size: 0.75rem;
+        }
+        .settings-item i {
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+        }
+        /* تلوين ايقونات الاعدادات */
+        .settings-item i.fa-sort-amount-down { color: #ff6666; }
+        .settings-item i.fa-clock { color: #ffaa44; }
+        .settings-item i.fa-layer-group { color: #c07eff; }
+        .settings-item i.fa-lightbulb { color: #ffcc44; }
+
+        .settings-item select, .settings-item .toggle-switch {
+            background: #1e4468;
+            border: 1px solid #ff9f4a;
+            color: #fff2df;
+            border-radius: 40px;
+            padding: 5px 8px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            outline: none;
+            width: 100%;
+            text-align: center;
+            cursor: pointer;
+        }
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1e4468;
+            border-radius: 40px;
+            padding: 3px 6px;
+            gap: 4px;
+        }
+        .toggle-switch span {
+            font-size: 0.7rem;
+        }
+        .toggle-switch input {
+            accent-color: #ff8c42;
+            width: 34px;
+            height: 16px;
+        }
+
+        /* علامات التبويب */
+        .nav-tabs {
+            display: flex;
+            background: #0e2b48;
+            border-bottom: 1px solid #3e7ca3;
+        }
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-weight: 600;
+            color: #cfe2ff;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            background: #0c2a48;
+        }
+        .nav-tab i {
+            margin-left: 6px;
+            font-size: 1rem;
+        }
+        .nav-tab.active {
+            color: #ffe1a0;
+            border-bottom: 3px solid #ff944d;
+            background: linear-gradient(0deg, #1a4a72, transparent);
+        }
+
+        .content-panel {
+            padding: 18px 14px 25px;
+            background: #0b2440;
+            min-height: 520px;
+        }
+
+        .question-counter {
+            color: #ffcf8a;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #3f79a3;
+            padding-bottom: 6px;
+        }
+        .difficulty-badge {
+            background: #2b4f73;
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: #ffe0a3;
+            font-weight: 500;
+            border: 1px solid #e6973a;
+            font-size: 0.7rem;
+        }
+        .question-text {
+            background: #103a5c;
+            padding: 22px 18px;
+            border-radius: 32px;
+            margin: 12px 0 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.6;
+            border: 1px solid #ffaa66;
+            box-shadow: 0 6px 0 #05233b;
+            color: #f7efdb;
+        }
+        .question-image {
+            margin: 12px 0 15px;
+            text-align: center;
+            background: #0a2c48;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #d98e3a;
+        }
+        .question-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            border: 2px solid #ffb05a;
+            box-shadow: 0 0 12px rgba(255,140,0,0.3);
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 18px 0 18px;
+        }
+        .option-btn {
+            background: #1e4268;
+            border: 2px solid #8b6b46;
+            color: #f5e7cf;
+            padding: 14px 6px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: center;
+            transition: 0.08s linear;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #07243b;
+        }
+        .option-btn.selected {
+            background: #bc6f3a;
+            border-color: #ffcf7a;
+            color: #ffffff;
+            box-shadow: 0 0 0 2px #ffb347, 0 4px 0 #5e2e1a;
+        }
+        .option-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #2f4f6e;
+        }
+
+        .answer-box {
+            background: #103457;
+            border-right: 8px solid #ff9f4a;
+            border-radius: 28px;
+            padding: 18px 16px;
+            margin: 20px 0;
+            font-size: 1rem;
+            color: #eedeba;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            transition: 0.2s;
+        }
+        .answer-box.correct-glow {
+            border-right-color: #4cd964;
+            background: #16442c;
+        }
+        .answer-box.wrong-glow {
+            border-right-color: #ff5e4a;
+            background: #522f2a;
+        }
+        .answer-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: #ffbf77;
+            margin-bottom: 10px;
+        }
+        .explanation {
+            padding: 8px 0 0 12px;
+            font-size: 0.92rem;
+            border-top: 1px solid #4f7c9e;
+            margin-top: 10px;
+            color: #e0cfb0;
+            line-height: 1.6;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .nav-btn {
+            background: #1b4b72;
+            border: none;
+            color: #ffd6a5;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid #f2a153;
+            box-shadow: 0 5px 0 #0a2c44;
+            cursor: pointer;
+            transition: 0.07s linear;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #0f314b;
+        }
+        .nav-btn:disabled {
+            opacity: 0.4;
+            transform: none;
+            pointer-events: none;
+        }
+
+        .stats-card {
+            background: #0f3456;
+            border-radius: 40px;
+            padding: 24px 20px;
+            border: 2px solid #e39f54;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            padding: 14px 5px;
+            border-bottom: 1px solid #5c7e9e;
+        }
+        .stat-label i {
+            color: #ffb256;
+            width: 30px;
+        }
+        .stat-value {
+            font-weight: 700;
+            color: #ffd48a;
+        }
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            background: #0b2c49;
+            padding: 14px;
+            border-radius: 70px;
+            border: 1px solid #f3a457;
+        }
+        .social-link {
+            color: #ffbc6e;
+            font-size: 1.7rem;
+            transition: 0.2s;
+        }
+        .social-link:hover {
+            color: #ffcf4a;
+            transform: scale(1.1);
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.8rem;
+            color: #9fb7cf;
+        }
+        @media (max-width: 530px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .question-text { font-size: 1rem; }
+            .option-btn { padding: 12px 4px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="header">
+        <h1>
+            <i class="fas fa-leaf"></i>
+            <i class="fas fa-tree"></i>
+            <i class="fas fa-palmtree"></i>
+            <i class="fas fa-book-open"></i>
+            حلقة تمر 
+        </h1>
+        <p>📖 أسئلة تحليلية · دروس اللغة العربية · توجيهي</p>
+    </div>
+
+    <div class="settings-bar">
+        <div class="settings-item">
+            <i class="fas fa-sort-amount-down"></i>
+            <select id="questionCountSelect">
+                <option value="15">15 سؤالاً</option>
+                <option value="25" selected>25 سؤالاً</option>
+                <option value="35">35 سؤالاً</option>
+                <option value="50">50 سؤالاً</option>
+            </select>
+        </div>
+        <div class="settings-item">
+            <i class="fas fa-clock"></i>
+            <select id="timeLimitSelect">
+                <option value="0">⌛ غير محدود</option>
+                <option value="20">⏱️ 20 دقيقة</option>
+                <option value="40">⏱️ 40 دقيقة</option>
+                <option value="60" selected>⏱️ 60 د</option>
+            </select>
+        </div>
+        <div class="settings-item">
+            <i class="fas fa-layer-group"></i>
+            <select id="difficultySelect">
+                <option value="mixed" selected>🌓 مختلط (سهل/صعب/متوسط)</option>
+                <option value="easy">🟢 سهل</option>
+                <option value="hard">🔴 صعب</option>
+            </select>
+        </div>
+        <div class="settings-item">
+            <i class="fas fa-lightbulb"></i>
+            <div class="toggle-switch">
+                <span>فوري</span>
+                <input type="checkbox" id="instantAnswerToggle" checked>
+                <span>⏳</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam"><i class="fas fa-pen-alt"></i> الاختبار</div>
+        <div class="nav-tab" id="tabStats"><i class="fas fa-chart-simple"></i> الإحصائيات</div>
+        <div class="nav-tab" id="tabSettings"><i class="fas fa-sliders-h"></i> الإعدادات</div>
+    </div>
+
+    <div class="content-panel" id="contentPanel">
+        <div id="examPanel">
+            <div class="question-counter">
+                <span><i class="fas fa-question-circle"></i> <span id="currentQNum">1</span> / <span id="totalQNum">25</span></span>
+                <span class="difficulty-badge" id="difficultyTag">📖 حلقة تمر</span>
+            </div>
+            <div id="questionContainer"></div>
+        </div>
+        <div id="statsPanel" style="display: none;">
+            <div class="stats-card">
+                <div class="stat-row"><span><i class="fas fa-check-circle"></i> الإجابات الصحيحة</span><span class="stat-value" id="statCorrect">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-times-circle"></i> الخاطئة</span><span class="stat-value" id="statWrong">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-percent"></i> النسبة</span><span class="stat-value" id="statPercent">0%</span></div>
+                <div class="stat-row"><span><i class="fas fa-hourglass-half"></i> الوقت المستخدم</span><span class="stat-value" id="statTime">0 د</span></div>
+            </div>
+            <div class="social-links">
+                <a href="#" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" target="_blank" class="social-link"><i class="fab fa-telegram"></i></a>
+            </div>
+            <div class="footer-note">📌 أسئلة مستوحاة من درس "حلقة تمر" ·  توجيهي 2009</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // =============== بناء الأسئلة من المحتوى الموجود في ملف PDF مع تصنيف صعوبة (سهل/صعب/متوسط) مختلط =========
+    const fullQuestionsBank = [
+        { text: "الجملة التي تتضمن معنى (أتعب) في درس حلقة تمر:", options: ["أ- حين أكل من الساحة كنت أجلين على الحاقة.", "ب- أفرغ الأرض مثلة في خمولات واسعة.", "ج- فاطرق جدني بزغة.", "د- لم أكن أملك فذانا واحدا حين وطنت قدمي هذا البلد."], answer: "أ- حين أكل من الساحة كنت أجلين على الحاقة.", level: "medium", explanation: "عبارة 'أجلين على الحاقة' تفيد الإعياء والتعب." },
+        { text: "الجملة التي تتضمن معنى (داست الأرض) من الدرس:", options: ["أ- حين أكل من الساحة كنت أجلين على الحاقة.", "ب- أفرغ الأرض مثلة في خمولات واسعة.", "ج- فاطرق جدني بزغة.", "د- لم أكن أملك فذانا واحدا حين وطنت قدمي هذا البلد."], answer: "ب- أفرغ الأرض مثلة في خمولات واسعة.", level: "easy", explanation: "أفرغ الأرض: داسها ووطئها." },
+        { text: "الجملة التي تتضمن معنى (أفعلها بسرعة):", options: ["أ- حين أكل من الساحة كنت أجلين على الحاقة.", "ب- أفرغ الأرض مثلة في خمولات واسعة.", "ج- فاطرق جدني بزغة.", "د- لم أكن أملك فذانا واحدا حين وطنت قدمي هذا البلد."], answer: "ج- فاطرق جدني بزغة.", level: "medium", explanation: "فاطرق بزغة: أي يفعل الأمر بسرعة واندفاع." },
+        { text: "الجملة التي تعني (أمال رأسه إلى صدره وسكت لم يتكلم):", options: ["أ- حين أكل من الساحة كنت أجلين على الحاقة.", "ب- أفرغ الأرض مثلة في خمولات واسعة.", "ج- فاطرق جدني بزغة.", "د- لم أكن أملك فذانا واحدا حين وطنت قدمي هذا البلد."], answer: "ج- فاطرق جدني بزغة.", level: "easy", explanation: "أطرق يعني أمال رأسه وسكت." },
+        { text: "دالة كلمة (خمولات) في جملة 'أفرغ الأرض مثلة في خمولات واسعة' تدل على:", options: ["أ- أماكن منخفضة", "ب- مساحات ممتدة", "ج- أماكن فارغة من النبات", "د- جذوع النخل"], answer: "ب- مساحات ممتدة", level: "medium", explanation: "الخمولات تعني الأراضي الواسعة المستوية." },
+        { text: "معنى (فذانا) في قوله: 'لم أكن أملك فذانا واحدا':", options: ["أ- قطعة أرض", "ب- فدان: وحدة قياس مساحة", "ج- مال كثير", "د- ثمرة"], answer: "ب- فدان: وحدة قياس مساحة", level: "easy", explanation: "الفدان مقدار من الأرض تزيد مساحته قليلاً على 4200 متر مربع." },
+        { text: "الكلمة التي تفيد معنى (ملء الكف من شيء):", options: ["أ- الحفنة", "ب- يرتبون على رأسي", "ج- الطلح", "د- أسئوي"], answer: "أ- الحفنة", level: "easy", explanation: "الحفنة: ما يحويه الكف." },
+        { text: "الكلمة التي تعني (شجر الطلح - شجر بري شائع):", options: ["أ- الحفنة", "ب- يرتبون على رأسي", "ج- الطلح", "د- أسئوي"], answer: "ج- الطلح", level: "medium", explanation: "الطلح شجر سنط معروف." },
+        { text: "عبارة 'يرتبون على رأسي' تفيد معنى:", options: ["أ- يضربون بأيديهم ضرباً خفيفاً", "ب- يمسحون رأسي", "ج- ينادونني", "د- يرفعون صوتهم"], answer: "أ- يضربون بأيديهم ضرباً خفيفاً", level: "medium", explanation: "الرتب: الضرب باليد برفق." },
+        { text: "معنى (أسئوي) في النص:", options: ["أ- أستقيم وأعدل", "ب- أتهيأ", "ج- أمشي بسرعة", "د- أحزن"], answer: "أ- أستقيم وأعدل", level: "hard", explanation: "أسئوي: أستقيم وأعتدل." },
+        { text: "الكلمة التي تدل على (كثير الزواج):", options: ["أ- مزواج", "ب- فدان", "ج- جاثث", "د- سبيطة"], answer: "أ- مزواج", level: "easy", explanation: "مزواج: كثير الزواج." },
+        { text: "كلمة (جاثث) تفيد معنى:", options: ["أ- تحركت وهاجت", "ب- سكنت", "ج- انكسرت", "د- استقرت"], answer: "أ- تحركت وهاجت", level: "hard", explanation: "جاثث: اهتاج و تحرك." },
+        { text: "في عبارة 'صور الشاطئ كائنا حيا ينحني ويخابى' جمال تصويري:", options: ["أ- تشخيص وإضفاء حياة", "ب- استعارة مكنية", "ج- كناية عن المرونة", "د- طباق"], answer: "أ- تشخيص وإضفاء حياة", level: "medium", explanation: "تصوير الشاطئ ككائن حي يضفي حركة وحيوية." },
+        { text: "الأثر الجمالي لصورة الشاطئ الحي في العبارة السابقة:", options: ["أ- تعميق الإحساس بالدهشة والجمال وإظهار المكان كعالم غامض", "ب- إثارة الخوف", "ج- تقليل الجمال", "د- وصف فقط"], answer: "أ- تعميق الإحساس بالدهشة والجمال وإظهار المكان كعالم غامض", level: "medium", explanation: "يجعل الطبيعة نابضة بالحياة وغامضة." },
+        { text: "وصف جمع التمر تحت النخيل كالنمل يدل على:", options: ["أ- كثرة الحركة والتدفق", "ب- البطء", "ج- التشتت", "د- الجمود"], answer: "أ- كثرة الحركة والتدفق", level: "easy", explanation: "التشبيه بالنمل يعطي إيحاء بالحركة المتدفقة." },
+        { text: "في صورة عيني مسعود كفأرين تائهين، جمال التشبيه:", options: ["أ- يجسد الحيرة والاضطراب النفسي", "ب- يدل على الفرح", "ج- يعكس القوة", "د- يظهر الطمأنينة"], answer: "أ- يجسد الحيرة والاضطراب النفسي", level: "hard", explanation: "تشبيه العيون بفأرين تائهين يوحي بالخوف والتشتت." },
+        { text: "الراوي في القصة (طفل يشارك الأحداث) يسمى راوياً:", options: ["أ- داخلياً مشاركاً", "ب- خارجياً", "ج- عليماً", "د- منفصلاً"], answer: "أ- داخلياً مشاركاً", level: "easy", explanation: "الراوي الداخلي هو أحد شخصيات القصة." },
+        { text: "الصراع الداخلي عند الطفل في القصة يتمثل في:", options: ["أ- حيرته بين حب الجد واستغلاله لمسعود", "ب- صراعه مع الجد", "ج- صراعه مع مسعود", "د- خوفه من الغابة"], answer: "أ- حيرته بين حب الجد واستغلاله لمسعود", level: "medium", explanation: "الصراع النفسي بين القديم والمكتشف." },
+        { text: "صراع الجد مع مسعود يعد صراعاً:", options: ["أ- خارجياً (بين شخصيات)", "ب- داخلياً", "ج- مع المجتمع", "د- مستقبلياً"], answer: "أ- خارجياً (بين شخصيات)", level: "easy", explanation: "الصراع بين الجد ومسعود صراع خارجي مادي." },
+        { text: "المحرك الرئيسي للأحداث وتطور وعي الطفل:", options: ["أ- الصراع الداخلي", "ب- الصراع الخارجي", "ج- الحبكة", "د- نهاية القصة"], answer: "أ- الصراع الداخلي", level: "hard", explanation: "تطور وعي الطفل واكتشافه حقيقة الجد هو المحرك." },
+        { text: "كلمة (سبيطة) في النص تعني:", options: ["أ- الأرض المنبسطة", "ب- النخلة الطويلة", "ج- العقدة", "د- الحفنة"], answer: "أ- الأرض المنبسطة", level: "medium", explanation: "السبيطة: الأرض المستوية." },
+        { text: "معنى 'الحفنة' كما ورد:", options: ["أ- ملء الكف", "ب- تمرة", "ج- نخلة صغيرة", "د- قطعة أرض"], answer: "أ- ملء الكف", level: "easy", explanation: "الحفنة ما تملأ اليد." },
+        { text: "في العبارة 'النخل يا بني كالدَّمَيْنِ بفرح ويتأم' علاقة مسعود بالنخيل:", options: ["أ- يراها كائنا حيا قريبا", "ب- منفعة مادية فقط", "ج- يخاف منها", "د- يبغضها"], answer: "أ- يراها كائنا حيا قريبا", level: "medium", explanation: "يشبهها بالإنسان ويتعامل بحنان." },
+        { text: "الجملة التي فيها معنى 'أمال رأسه إلى صدره وسكت' بشكل مباشر:", options: ["أ- فاطرق جدني بزغة", "ب- أفرغ الأرض", "ج- لم أكن أملك فدانا", "د- أجلين على الحاقة"], answer: "أ- فاطرق جدني بزغة", level: "easy", explanation: "الإطراق هو خفض الرأس والسكوت." },
+        { text: "أثر استخدام الراوي الداخلي على الشخصيات:", options: ["أ- جعلها أكثر وضوحاً وارتباطاً بالأحداث", "ب- زاد غموضها", "ج- جعلها نمطية", "د- أضعف فهم القارئ"], answer: "أ- جعلها أكثر وضوحاً وارتباطاً بالأحداث", level: "medium", explanation: "يساعد القارئ على فهم المشاعر والأفكار." }
+    ];
+
+    // دالة خلط وترتيب حسب الصعوبة المختلطة / السهولة / الصعوبة
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let examStartTime = Date.now();
+    let instantEnabled = true;
+    let currentDifficultyFilter = "mixed";
+
+    const qContainer = document.getElementById('questionContainer');
+    const qCounterSpan = document.getElementById('currentQNum');
+    const totalQSpan = document.getElementById('totalQNum');
+    const difficultyTagSpan = document.getElementById('difficultyTag');
+    const instantToggle = document.getElementById('instantAnswerToggle');
+    const tabExam = document.getElementById('tabExam');
+    const tabStats = document.getElementById('tabStats');
+    const tabSettings = document.getElementById('tabSettings');
+    const examPanel = document.getElementById('examPanel');
+    const statsPanel = document.getElementById('statsPanel');
+    const countSelect = document.getElementById('questionCountSelect');
+    const difficultySelect = document.getElementById('difficultySelect');
+    const timeSelect = document.getElementById('timeLimitSelect');
+
+    function filterAndLimitQuestions() {
+        let baseArr = [...fullQuestionsBank];
+        const diff = difficultySelect.value; // mixed, easy, hard
+        if (diff === 'easy') baseArr = baseArr.filter(q => q.level === 'easy');
+        else if (diff === 'hard') baseArr = baseArr.filter(q => q.level === 'hard');
+        // mixed يبقي الجميع
+
+        let limit = parseInt(countSelect.value, 10);
+        let shuffled = [...baseArr];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        activeQuestions = shuffled.slice(0, Math.min(limit, shuffled.length));
+        if (activeQuestions.length === 0) activeQuestions = [...fullQuestionsBank].slice(0, 20);
+        userAnswers = new Array(activeQuestions.length).fill(null);
+        currentIndex = 0;
+        examStartTime = Date.now();
+    }
+
+    function renderQuestion() {
+        if (!activeQuestions.length) return;
+        let q = activeQuestions[currentIndex];
+        let selected = userAnswers[currentIndex];
+        let html = `<div class="question-text">${q.text}</div>`;
+        html += `<div class="options-grid">`;
+        q.options.forEach(opt => {
+            let cls = 'option-btn';
+            if (selected === opt) cls += ' selected';
+            html += `<div class="${cls}" data-opt="${opt.replace(/"/g, '&quot;')}">${opt}</div>`;
+        });
+        html += `</div>`;
+        if (instantEnabled && selected) {
+            let isCorrect = (selected === q.answer);
+            let status = isCorrect ? '✅ إجابة صحيحة' : '❌ إجابة خاطئة';
+            html += `<div class="answer-box ${isCorrect ? 'correct-glow' : 'wrong-glow'}">
+                        <div class="answer-title">${status} · الإجابة الصحيحة: ${q.answer}</div>
+                        <div class="explanation"><i class="fas fa-lightbulb" style="color:#f3b563;"></i> ${q.explanation}</div>
+                     </div>`;
+        } else if (selected && !instantEnabled) {
+            html += `<div class="answer-box" style="background:#1e4468;">✓ تم التحديد. فعّل العرض الفوري لرؤية التفاصيل.</div>`;
+        }
+        html += `<div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}><i class="fas fa-chevron-right"></i> السابق</button>
+            <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-left"></i> التالي</button>
+        </div>`;
+        qContainer.innerHTML = html;
+        qCounterSpan.innerText = currentIndex + 1;
+        totalQSpan.innerText = activeQuestions.length;
+        difficultyTagSpan.innerHTML = `⭐ ${currentDifficultyFilter === 'easy' ? 'سهل' : (currentDifficultyFilter === 'hard' ? 'صعب' : 'مختلط')} · حلقة تمر`;
+
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                let chosen = e.currentTarget.getAttribute('data-opt');
+                userAnswers[currentIndex] = chosen;
+                renderQuestion();
+            });
+        });
+        document.getElementById('prevBtn')?.addEventListener('click', () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } });
+        document.getElementById('nextBtn')?.addEventListener('click', () => { if (currentIndex < activeQuestions.length-1) { currentIndex++; renderQuestion(); } });
+    }
+
+    function refreshStats() {
+        let correct = 0, answered = 0;
+        for (let i=0; i<activeQuestions.length; i++) {
+            if (userAnswers[i]) {
+                answered++;
+                if (userAnswers[i] === activeQuestions[i].answer) correct++;
+            }
+        }
+        let wrong = answered - correct;
+        let percent = answered ? ((correct/answered)*100).toFixed(1) : 0;
+        document.getElementById('statCorrect').innerText = correct;
+        document.getElementById('statWrong').innerText = wrong;
+        document.getElementById('statPercent').innerText = percent + '%';
+        let elapsed = Math.floor((Date.now() - examStartTime) / 60000);
+        document.getElementById('statTime').innerText = elapsed + ' د';
+    }
+
+    function reloadQuiz() {
+        filterAndLimitQuestions();
+        renderQuestion();
+    }
+
+    instantToggle.addEventListener('change', (e) => { instantEnabled = e.target.checked; renderQuestion(); });
+    countSelect.addEventListener('change', () => reloadQuiz());
+    difficultySelect.addEventListener('change', () => { currentDifficultyFilter = difficultySelect.value; reloadQuiz(); });
+    tabExam.addEventListener('click', () => {
+        tabExam.classList.add('active'); tabStats.classList.remove('active'); tabSettings.classList.remove('active');
+        examPanel.style.display = 'block'; statsPanel.style.display = 'none';
+        renderQuestion();
+    });
+    tabStats.addEventListener('click', () => {
+        tabExam.classList.remove('active'); tabStats.classList.add('active'); tabSettings.classList.remove('active');
+        examPanel.style.display = 'none'; statsPanel.style.display = 'block';
+        refreshStats();
+    });
+    tabSettings.addEventListener('click', () => {
+        tabExam.classList.remove('active'); tabStats.classList.remove('active'); tabSettings.classList.add('active');
+        examPanel.style.display = 'block'; statsPanel.style.display = 'none';
+        alert('⚙️ يمكنك تغيير عدد الأسئلة ومستوى الصعوبة (سهل/صعب/مختلط) من الشريط العلوي.');
+    });
+
+    filterAndLimitQuestions();
+    renderQuestion();
+</script>
+</body>
+</html>
